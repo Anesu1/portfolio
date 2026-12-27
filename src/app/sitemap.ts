@@ -1,20 +1,7 @@
 import type { MetadataRoute } from "next";
+import { studies } from "../content/work";
 import { SITE_ORIGIN } from "../lib/site";
-import { caseStudies } from "./content";
-
-export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_ORIGIN + "/",
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    ...caseStudies.map((study) => ({
-      url: `${SITE_ORIGIN}/work/${study.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-  ];
+  return ["/", "/work", "/hire", "/invitations", ...studies.map((w) => `/work/${w.slug}`)].map((path) => ({ url: SITE_ORIGIN + path }));
 }

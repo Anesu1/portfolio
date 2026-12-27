@@ -1,45 +1,10 @@
-# ARCHITECTURE.md
+# Architecture
 
-## Overview
+Static pages with one API route.
 
-This app is a generated ditto.site clone. The generator captured the source page, normalized the rendered DOM into an IR, inferred assets/tokens/sections/recipes, and emitted a static Next.js App Router project.
+- `/` reads `contributions.json` (or GitHub live, with a token), `activity.json` and `search.json`, and is regenerated every six hours.
+- `/work/[slug]` is generated from `src/content/work.ts`.
+- `/api/contact` validates with zod, drops honeypot submissions, limits each address to five messages in ten minutes per server instance, and sends through Resend.
+- Share images are drawn from the same contribution data in `src/lib/og.tsx`.
 
-## Structure
-
-- `src/app/layout.tsx`: root App Router layout, language, metadata, viewport, JSON-LD, and shared shell.
-- `src/app/page.tsx` and nested route `page.tsx` files: generated route bodies.
-- `src/app/globals.css`: reset, font faces, design tokens, and global page base.
-- `src/app/ditto.css`: route or page fidelity CSS.
-- `src/app/content.ts`: editable data layer when repeated regions were promoted.
-- `src/app/components/`, `src/app/sections/`, `src/app/svgs/`: generated JSX modules.
-- `src/app/ditto/`: runtime helpers for interaction and motion recipes.
-- `public/assets/cloned/`: materialized source assets.
-
-## Styling
-
-The generator uses Tailwind classes for declarations that can be represented as stable utilities. Some styles remain in `ditto.css` because they are route-scoped, pseudo-element based, keyframe based, interaction-state based, or too specific to translate safely without changing the rendered result.
-
-## Anchors
-
-`data-ditto-id` exists in delivered apps where runtime utilities or generated CSS still need a stable DOM anchor. Validation-only capture ids are stripped from production output and should not be reintroduced.
-
-## Recipes And Runtime
-
-Recipes identify higher-level patterns such as repeated cards, logo clouds, navigation, disclosures, accordions, tabs, carousels, and motion. Sections and components provide editable structure, SVG modules preserve source artwork, and `src/app/ditto` applies the small runtime behaviors that were captured safely. Runtime utilities emitted for this clone: DittoMotion, DittoWire, DropdownMenu.
-
-## Clone Metadata
-
-- routes: 1
-- extracted components: 14
-- section modules: 9
-- SVG modules: 0
-- content module: yes
-- component extraction requested: yes
-
-## Routes
-
-- / - StudioNF - Webflow Ecommerce Website Template
-
-## Tradeoffs
-
-The clone prioritizes deterministic static fidelity, accessible markup, local asset materialization, and source metadata preservation. It may keep measured CSS where inferred layout intent is uncertain. It intentionally defers arbitrary JavaScript replay, video-like animation replay, and full third-party application behavior. External services, live personalization, analytics, payments, auth, and complex client app state are not reconstructed unless a specific safe recipe exists.
+The hero is an SVG rendered on the server, so it works without JavaScript. The canvas on top adds the moving drops and stops when off screen, paused or when the visitor prefers reduced motion.

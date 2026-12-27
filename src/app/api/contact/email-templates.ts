@@ -1,8 +1,8 @@
-const ACCENT = "rgb(216, 48, 0)";
-const BACKGROUND = "#000000";
-const BORDER = "rgb(38, 38, 38)";
-const TEXT_PRIMARY = "#ffffff";
-const TEXT_MUTED = "rgb(134, 134, 134)";
+const ACCENT = "#D83000";
+const BACKGROUND = "#F4F8F9";
+const BORDER = "#BFCDD3";
+const TEXT_PRIMARY = "#111111";
+const TEXT_MUTED = "#465A63";
 const SITE_URL = "https://anesundoro.me";
 
 function escapeHtml(value: string) {
@@ -15,9 +15,7 @@ function escapeHtml(value: string) {
 }
 
 // Email clients don't load web fonts or respect most modern CSS, so this is a
-// table-based layout with inline styles only — the uppercase/letter-spacing
-// treatment approximates the site's Bebas Neue headings without depending on
-// a font that won't render in any inbox.
+// table-based layout with inline styles only.
 function renderShell({ preheader, bodyHtml }: { preheader: string; bodyHtml: string }) {
   return `<!doctype html>
 <html>

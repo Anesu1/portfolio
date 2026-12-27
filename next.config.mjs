@@ -1,20 +1,24 @@
-import { fileURLToPath } from "url";
 import path from "path";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import { fileURLToPath } from "url";
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  // A stray pnpm-lock.yaml one level up (in the user's home folder) makes Next
-  // misdetect the workspace root and watch far more than this project, which
-  // caused flaky dev-server behavior. Pinning it here fixes that without
-  // touching anything outside the project.
-  outputFileTracingRoot: __dirname,
-  images: { unoptimized: true },
-  reactStrictMode: false,
-  eslint: { ignoreDuringBuilds: true },
-  typescript: { ignoreBuildErrors: true },
-  // The dev-tools badge would leak into reviewer/validator screenshots.
+export default {
+  // A stray lockfile in the home folder makes Next guess the wrong workspace root.
+  outputFileTracingRoot: path.dirname(fileURLToPath(import.meta.url)),
+  // Lets a production build run while `next dev` is using .next.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   devIndicators: false,
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+    ];
+  },
 };
-export default nextConfig;
