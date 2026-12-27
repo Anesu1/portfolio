@@ -18,7 +18,6 @@ import { JsonLd, person, personId } from "../lib/schema";
 import { SITE_ORIGIN } from "../lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: openGraph("/", "profile") };
-export const revalidate = 21600;
 
 const FEATURED = ["pozozo-sports", "uncommon-global", "zimsec-vault"];
 
@@ -82,7 +81,7 @@ export default async function Home() {
       <section className="wrap section" id="story" aria-labelledby="story-title">
         <header className="section-head">
           <h2 id="story-title">How I got here</h2>
-          <p>Six years, 180 repositories, 71 of them in 2026.</p>
+          <p>From a borrowed phone to 180 repositories, 71 of them in 2026.</p>
         </header>
         <Story />
       </section>

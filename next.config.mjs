@@ -9,6 +9,9 @@ export default {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   devIndicators: false,
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: "www.anesundoro.me" }], destination: "https://anesundoro.me/:path*", permanent: true }];
+  },
   async headers() {
     return [
       {

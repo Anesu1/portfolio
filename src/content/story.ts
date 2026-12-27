@@ -1,4 +1,4 @@
-// The home page story. Dates and counts come from GitHub repositories and the CV.
+// The home page story. The story is Anesu’s own account. Counts come from GitHub repositories.
 export type Chapter = {
   when: string;
   title: string;
@@ -9,30 +9,39 @@ export type Chapter = {
 
 export const chapters: Chapter[] = [
   {
-    when: "2020",
-    title: "Scratch, and a room full of beginners",
+    when: "2017",
+    title: "My mother’s phone",
     text: [
-      "I found code through Uncommon.org’s youth coding programme at my school. When I finished it, I stayed to teach: Scratch first, then WoofJS.",
-      "My first repository went up that September. Four small sites by the end of the month, one of them for a charity.",
+      "I used to take my mother’s phone just to explore it. I couldn’t afford one of my own, and that was a good reason to work hard.",
+      "After Form 4 I took a Microsoft Office course and thought I’d learned most of what a computer could do. Then I found programming, and started teaching myself HTML, CSS and JavaScript.",
     ],
-    learned: "How to explain a thing until it’s simple. I still write software that way.",
+    learned: "I knew far less than I thought, and I liked finding that out.",
+  },
+  {
+    when: "2020",
+    title: "The student who couldn’t follow the lesson",
+    text: [
+      "I joined Uncommon.org’s Youth Coding programme. The lessons were in English, a language I was still learning, and I struggled to keep up. Peter, one of the instructors, took the time to teach me one to one.",
+      "Three months in, I was working alongside the instructors. Six months in, I was one of them, teaching Scratch and WoofJS to some of the students I’d started with.",
+    ],
+    learned: "What patience does for someone who’s lost. I try to build software that has some.",
   },
   {
     when: "2021",
-    title: "Teaching by day, building the same site three times",
+    title: "Bulawayo: teaching, studying, building",
     text: [
-      "I became a senior instructor and started my computer science degree. In two years I opened 63 repositories, and many were practice.",
-      "One food site I built in HTML, then again in HTML, then in React, all in the same winter. In March 2022 I started on a site for a media company, Tigzozo. I still look after theirs.",
+      "In June I moved to Bulawayo as a senior instructor. The next year I started a computer science degree at NUST, and took on freelance work around both.",
+      "I opened 63 repositories in those two years, and many were practice. One food site I built in HTML, then again in HTML, then in React. In March 2022 I started on a site for a media company, Tigzozo. I still look after theirs.",
     ],
-    learned: "Repetition teaches what tutorials skip. The third version was the first one I understood.",
+    learned: "Repetition teaches what tutorials skip.",
     slugs: ["tigzozo-media"],
   },
   {
-    when: "2023",
-    title: "From the classroom to the product team",
+    when: "2024",
+    title: "From the classroom to the codebase",
     text: [
-      "Uncommon moved me to its product team. The following year I joined work on Uncommon Talent, where employers meet the people our bootcamps train. I’d stood in those classrooms, so I knew who the profiles belonged to.",
-      "It was my first long stretch inside a codebase that other people had started.",
+      "I went back to Harare for my industrial attachment, and software became the whole job. That June I joined work on Uncommon Talent, where employers meet the people our bootcamps train. I’d taught in those classrooms, so I knew who the profiles belonged to.",
+      "The code had been started by other people, and it had to keep working while we changed it.",
     ],
     learned: "Read before you write. Then agree on what “working” means, and let a test prove it.",
     slugs: ["uncommon-talent"],
@@ -41,8 +50,8 @@ export const chapters: Chapter[] = [
     when: "2026",
     title: "The last months of a degree",
     text: [
-      "I gave my final-year project a problem I could see in every WhatsApp group: links that lie. Alongside it I built a giveaway bot that checks photos, a revision app for one Grade 7 student, and an architecture site the client turned down. I kept that one anyway.",
-      "I graduated in June. The same month I took on five Uncommon branches as regional hub lead.",
+      "I’d gone back to university for my final year and kept working through it. My final project took on links that lie. Around it I built a giveaway bot that checks photos, a revision app for one Grade 7 student, and an architecture site the client turned down. I kept that one anyway.",
+      "In June I finished with an upper second, moved to Victoria Falls and became regional hub lead for five Uncommon branches.",
     ],
     learned: "Liking my own work isn’t the brief. And a slow first reply feels like nobody’s there.",
     slugs: ["scam-detector", "raha", "studio5-architects"],

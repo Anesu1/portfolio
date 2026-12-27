@@ -12,6 +12,10 @@ Anesu Ndoro's portfolio, https://anesundoro.me. Next.js 15 App Router, TypeScrip
 
 `scripts/next.mjs` wraps Next because a lowercase `c:\` working directory breaks the router on Windows.
 
+## Deploy
+
+Cloudflare Worker `anesundoro` on https://anesundoro.me, built with OpenNext (`wrangler.jsonc`, `open-next.config.ts`). `npx pnpm run deploy` publishes it. `/_next/image` uses the Cloudflare Images binding. Set secrets with `npx wrangler secret put NAME`.
+
 ## Where things are
 
 - `src/content/profile.ts`: facts, links, experience, skills
@@ -35,5 +39,5 @@ Anesu Ndoro's portfolio, https://anesundoro.me. Next.js 15 App Router, TypeScrip
 
 - `RESEND_API_KEY`: the contact form fails without it
 - `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`: optional
-- `GITHUB_TOKEN`: optional. Makes the waterfall refresh every six hours instead of using the snapshot
+- `GITHUB_TOKEN`: optional, at build time. Makes each deploy read the waterfall from GitHub instead of the snapshot
 - `NEXT_PUBLIC_SITE_ORIGIN`: optional, defaults to https://anesundoro.me

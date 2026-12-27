@@ -2,26 +2,32 @@
   "name": "anesundoro-portfolio",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node scripts/next.mjs dev",
     "build": "node scripts/next.mjs build",
     "start": "node scripts/next.mjs start",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "typecheck": "tsc --noEmit",
     "sync": "node scripts/sync-data.mjs"
   },
   "dependencies": {
-    "next": "15.5.19",
+    "next": "15.5.31",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "resend": "^6.17.2",
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@types/node": "22.10.5",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "read-excel-file": "^5.8.6",
-    "typescript": "5.7.3"
+    "typescript": "5.7.3",
+    "wrangler": "^4.177.0"
   }
 }

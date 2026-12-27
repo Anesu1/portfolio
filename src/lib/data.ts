@@ -6,7 +6,7 @@ export type SearchDay = [date: string, clicks: number, impressions: number];
 
 const LOGIN = "Anesu1";
 
-/** Live from GitHub when GITHUB_TOKEN is set (refreshed every six hours), otherwise the committed snapshot. */
+/** Read from GitHub at build time when GITHUB_TOKEN is set, otherwise the committed snapshot. */
 export async function getContributions(): Promise<{ total: number; days: Day[] }> {
   const snapshot = { total: contributionsSnapshot.total, days: contributionsSnapshot.days as Day[] };
   const token = process.env.GITHUB_TOKEN;
@@ -18,7 +18,7 @@ export async function getContributions(): Promise<{ total: number; days: Day[] }
       body: JSON.stringify({
         query: `{user(login:"${LOGIN}"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}`,
       }),
-      next: { revalidate: 21600 },
+      cache: "force-cache",
       signal: AbortSignal.timeout(8000),
     });
     const calendar = (await res.json()).data.user.contributionsCollection.contributionCalendar;

@@ -1,0 +1,12 @@
+# Packages allowed to run install scripts. pnpm 10 reads the list, pnpm 11 and later read the map.
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - workerd
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+
+# No symlinks, so the Cloudflare build also works on Windows
+nodeLinker: hoisted

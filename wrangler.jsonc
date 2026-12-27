@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anesundoro",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Resizes pictures for /_next/image
+  "images": { "binding": "IMAGES" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "anesundoro" }],
+  // Routes run in front of the DNS records, so email and the other subdomains are unaffected
+  "routes": [
+    { "pattern": "anesundoro.me/*", "zone_name": "anesundoro.me" },
+    { "pattern": "www.anesundoro.me/*", "zone_name": "anesundoro.me" }
+  ],
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  // Keeps RESEND_API_KEY and any variables added in the dashboard when a new version deploys
+  "keep_vars": true
+}
