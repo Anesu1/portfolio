@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import WorkIndex from "../../components/work-index";
-import { hrefFor, work } from "../../content/work";
-import { openGraph } from "../../lib/meta";
-import { crumbs, JsonLd } from "../../lib/schema";
-import { SITE_ORIGIN } from "../../lib/site";
+import WorkIndex from "../../../components/work-index";
+import { hrefFor, work } from "../../../content/work";
+import { openGraph } from "../../../lib/meta";
+import { crumbs, JsonLd } from "../../../lib/schema";
+import { SITE_ORIGIN } from "../../../lib/site";
 
 export const metadata: Metadata = {
   title: "Web projects: shops, travel sites, products",

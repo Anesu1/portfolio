@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ContactForm from "../../components/contact-form";
-import WhatsApp from "../../components/whatsapp";
-import { experience, profile, skills } from "../../content/profile";
-import { openGraph } from "../../lib/meta";
-import { crumbs, JsonLd, person } from "../../lib/schema";
+import ContactForm from "../../../components/contact-form";
+import WhatsApp from "../../../components/whatsapp";
+import { experience, profile, skills } from "../../../content/profile";
+import { openGraph } from "../../../lib/meta";
+import { crumbs, JsonLd, person } from "../../../lib/schema";
 
 export const metadata: Metadata = {
   title: "Hire a full-stack Next.js developer in Zimbabwe",

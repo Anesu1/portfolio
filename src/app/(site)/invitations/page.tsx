@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import ContactForm from "../../components/contact-form";
-import WhatsApp from "../../components/whatsapp";
-import { profile } from "../../content/profile";
-import { lessons } from "../../content/story";
-import { work } from "../../content/work";
-import { openGraph } from "../../lib/meta";
-import { crumbs, JsonLd, personId } from "../../lib/schema";
-import { SITE_ORIGIN } from "../../lib/site";
+import ContactForm from "../../../components/contact-form";
+import WhatsApp from "../../../components/whatsapp";
+import { profile } from "../../../content/profile";
+import { lessons } from "../../../content/story";
+import { work } from "../../../content/work";
+import { openGraph } from "../../../lib/meta";
+import { crumbs, JsonLd, personId } from "../../../lib/schema";
+import { SITE_ORIGIN } from "../../../lib/site";
 
 export const metadata: Metadata = {
   title: "Digital wedding invitations in Zimbabwe",

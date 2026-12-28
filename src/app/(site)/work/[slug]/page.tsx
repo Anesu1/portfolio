@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Trial from "../../../components/trial";
-import { lessons } from "../../../content/story";
-import { studies } from "../../../content/work";
-import { openGraph } from "../../../lib/meta";
-import { crumbs, JsonLd, personId } from "../../../lib/schema";
-import { SITE_ORIGIN } from "../../../lib/site";
+import Trial from "../../../../components/trial";
+import { lessons } from "../../../../content/story";
+import { studies } from "../../../../content/work";
+import { openGraph } from "../../../../lib/meta";
+import { crumbs, JsonLd, personId } from "../../../../lib/schema";
+import { SITE_ORIGIN } from "../../../../lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;

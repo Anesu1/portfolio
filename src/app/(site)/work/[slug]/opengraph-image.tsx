@@ -1,5 +1,5 @@
-import { studies } from "../../../content/work";
-import { ogImage, ogSize } from "../../../lib/og";
+import { studies } from "../../../../content/work";
+import { ogImage, ogSize } from "../../../../lib/og";
 export const size = ogSize;
 export const contentType = "image/png";
 export const generateStaticParams = () => studies.map((w) => ({ slug: w.slug }));

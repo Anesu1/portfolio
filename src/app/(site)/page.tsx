@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ContactForm from "../components/contact-form";
-import Falls from "../components/falls";
-import Now from "../components/now";
-import SearchTable from "../components/search-table";
-import Trial from "../components/trial";
-import Story from "../components/story";
-import WhatsApp from "../components/whatsapp";
-import { profile } from "../content/profile";
-import { lessons } from "../content/story";
-import { hrefFor, nowSlugs, work } from "../content/work";
-import activity from "../data/activity.json";
-import { formatDay, formatNumber, getContributions, getSearch, SEARCH_FROM } from "../lib/data";
-import { openGraph } from "../lib/meta";
-import { JsonLd, person, personId } from "../lib/schema";
-import { SITE_ORIGIN } from "../lib/site";
+import ContactForm from "../../components/contact-form";
+import Falls from "../../components/falls";
+import Now from "../../components/now";
+import SearchTable from "../../components/search-table";
+import Trial from "../../components/trial";
+import Story from "../../components/story";
+import WhatsApp from "../../components/whatsapp";
+import { profile } from "../../content/profile";
+import { lessons } from "../../content/story";
+import { hrefFor, nowSlugs, work } from "../../content/work";
+import activity from "../../data/activity.json";
+import { formatDay, formatNumber, getContributions, getSearch, SEARCH_FROM } from "../../lib/data";
+import { openGraph } from "../../lib/meta";
+import { JsonLd, person, personId } from "../../lib/schema";
+import { SITE_ORIGIN } from "../../lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: openGraph("/", "profile") };
 

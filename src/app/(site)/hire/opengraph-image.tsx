@@ -1,4 +1,4 @@
-import { ogImage, ogSize } from "../../lib/og";
+import { ogImage, ogSize } from "../../../lib/og";
 export const size = ogSize;
 export const contentType = "image/png";
 export const alt = "Hire Anesu Ndoro";

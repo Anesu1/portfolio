@@ -7,6 +7,7 @@ Anesu Ndoro's portfolio, https://anesundoro.me. Next.js 15 App Router, TypeScrip
 - `npx pnpm install`
 - `npm run dev -- -p 3001`
 - `npm run typecheck`
+- `npm test` checks the investment office’s calculations
 - `npm run build` (set `NEXT_DIST_DIR=.next-build` to build while the dev server runs)
 - `npm run sync -- C:/Users/Ane/Downloads` refreshes the numbers: GitHub through `gh`, Search Console from exported .xlsx files
 
@@ -26,6 +27,18 @@ Cloudflare Worker `anesundoro` on https://anesundoro.me, built with OpenNext (`w
 - `src/components/falls.tsx`: the hero. One drop per GitHub contribution
 - `src/app/globals.css`: all styles, tokens at the top
 - `src/lib/schema.tsx`: structured data
+- `src/app/(site)`: the public pages. `src/components/shell.tsx` adds their header, footer and styles
+- `src/office`, `src/components/office`, `src/app/office`: the private office
+
+## Private office
+
+`/office` is Anesu’s own finance dashboard, behind a password. This repository is public, so never put a real income, balance, debt or target in the code, tests or commits. The figures live only in the D1 database `personal-office`.
+
+- `types.ts` holds the record types, used by the forms and the server. `money.ts` holds every calculation. A figure that can’t be worked out is null, never zero
+- `server.ts` is the whole API. Records are versioned and voided, never deleted, and triggers in `migrations/` stop the history being changed
+- Exchange rates, prices, taxes and platform access are entered by hand. Never fill in a guess
+- Local setup: put `OFFICE_SETUP_CODE="at-least-20-characters"` in `.dev.vars`, then `npx wrangler d1 migrations apply personal-office --local`
+- Forgotten password: `npx wrangler d1 execute personal-office --remote --command "DELETE FROM sessions; DELETE FROM owner"`, then open /office with the setup code. The records stay
 
 ## Rules
 
@@ -39,5 +52,6 @@ Cloudflare Worker `anesundoro` on https://anesundoro.me, built with OpenNext (`w
 
 - `RESEND_API_KEY`: the contact form fails without it
 - `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`: optional
+- `OFFICE_SETUP_CODE`: a Worker secret. Opens the office for the first time, and does nothing once it has an owner
 - `GITHUB_TOKEN`: optional, at build time. Makes each deploy read the waterfall from GitHub instead of the snapshot
 - `NEXT_PUBLIC_SITE_ORIGIN`: optional, defaults to https://anesundoro.me
