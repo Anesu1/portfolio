@@ -6,7 +6,7 @@ import { crumbs, JsonLd } from "../../../lib/schema";
 import { SITE_ORIGIN } from "../../../lib/site";
 
 export const metadata: Metadata = {
-  title: "Web projects: shops, travel sites, products",
+  title: "Full-stack web projects in Next.js and TypeScript",
   description: `${work.length} projects by Anesu Ndoro: online shops, Victoria Falls travel sites, a newsroom, law-firm software, a talent marketplace and experiments.`,
   alternates: { canonical: "/work" },
   openGraph: openGraph("/work"),
@@ -25,7 +25,7 @@ export default function WorkPage() {
         ]}
       />
       <header className="page-head">
-        <h1>Work</h1>
+        <h1>Full-stack web projects</h1>
         <p>Some of these I built from nothing. Some began as a template, and some belong to a team. Each case study says which.</p>
       </header>
       <WorkIndex items={work} filters />

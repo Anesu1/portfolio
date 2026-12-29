@@ -41,6 +41,7 @@ export default async function Home() {
       slug,
       title: w.title,
       summary: w.summary,
+      stack: w.stack.slice(0, 4).join(", "),
       next: NEXT[slug],
       ...lessons[slug],
       href: hrefFor(w),
@@ -67,7 +68,7 @@ export default async function Home() {
           <h1>Anesu Ndoro</h1>
           <div className="hero-side">
             <p>
-              Full-stack engineer in Victoria Falls, Zimbabwe. I started by teaching beginners to code. Now I build websites, the systems behind them, and the search work that follows.
+              Full-stack software engineer in Victoria Falls, Zimbabwe. I build web apps, staff dashboards and online shops with React, Next.js, TypeScript, Node.js and PostgreSQL.
             </p>
             <p className="actions">
               <a className="button" href="#contact">Work with me</a>
@@ -88,7 +89,7 @@ export default async function Home() {
 
       <section className="wrap section now-section" aria-labelledby="now-title">
         <header className="section-head">
-          <h2 id="now-title">What’s on my desk</h2>
+          <h2 id="now-title">What I’m building now</h2>
           <p>Six projects are open: why each one exists, and what it’s teaching me. The dates come from their repositories.</p>
         </header>
         <Now items={now} />

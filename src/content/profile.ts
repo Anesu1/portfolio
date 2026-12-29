@@ -2,7 +2,7 @@
 export const profile = {
   name: "Anesu Ndoro",
   fullName: "Anesu Kenneth Ndoro",
-  role: "Full-stack engineer",
+  role: "Full-stack software engineer",
   place: "Victoria Falls, Zimbabwe",
   timezone: "UTC+2",
   email: "ndoroanesuk@gmail.com",
@@ -12,7 +12,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/anesundoro",
   cv: "/Anesu_Ndoro_Resume.pdf",
   description:
-    "Anesu Ndoro is a full-stack engineer in Victoria Falls, Zimbabwe, building web products with Next.js, TypeScript and Postgres. Open to remote and contract work.",
+    "Anesu Ndoro is a full-stack software engineer in Victoria Falls, Zimbabwe, building web apps with React, Next.js, TypeScript and PostgreSQL. Open to remote and contract work.",
 };
 
 export const experience = [
@@ -52,7 +52,7 @@ export const skills = [
   { area: "Interface", items: "TypeScript, React, Next.js, Tailwind CSS, Framer Motion, Three.js, Canvas" },
   { area: "Server and data", items: "Node.js, NestJS, Python, Django, Flask, PostgreSQL, MongoDB, Supabase, Prisma, Drizzle, Convex, Sanity" },
   { area: "AI features", items: "Groq, Gemini, vision models, prompt design, WhatsApp Cloud API, n8n" },
-  { area: "Running it", items: "Google Cloud, Cloudflare Workers, Vercel, Docker, GitHub Actions, DNS" },
+  { area: "Running it", items: "Google Cloud, Cloudflare Workers, Vercel, Docker, CI/CD with GitHub Actions, DNS" },
   { area: "Design", items: "Figma, Webflow, Blender" },
   { area: "Being found", items: "Technical SEO, structured data, Search Console, page speed" },
 ];

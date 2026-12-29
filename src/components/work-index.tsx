@@ -34,7 +34,10 @@ export default function WorkIndex({ items, filters = false }: { items: Work[]; f
                 <span className="index-image index-private">Private</span>
               )}
               <span className="index-title">{w.title}</span>
-              <span className="index-summary">{w.summary}</span>
+              <span className="index-summary">
+                {w.summary}
+                <span className="tools"><span className="sr">Built with </span>{w.stack.slice(0, 4).join(", ")}</span>
+              </span>
               <span className="index-kind">
                 {w.kind}, {w.year}
                 {!href.startsWith("/") && <span className="index-out">Opens the live site</span>}

@@ -29,7 +29,7 @@ export default function HirePage() {
       <header className="wrap page-head">
         <h1>Hire Anesu Ndoro</h1>
         <p>
-          I’m a full-stack Next.js developer in Zimbabwe. I work in TypeScript and Postgres, and I take projects from the first conversation through to hosting and search. I’m available for remote roles and contracts.
+          I’m a full-stack software engineer in Zimbabwe. I work in React, Next.js, TypeScript, Node.js and PostgreSQL, and I take projects from the first conversation through to hosting and search. I’m available for remote roles and contracts.
         </p>
         <p className="actions">
           <a className="button" href="#contact">Send me a message</a>

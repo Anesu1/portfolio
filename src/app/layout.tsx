@@ -10,7 +10,7 @@ const display = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], variable: "--fo
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title: { default: "Anesu Ndoro | Full-stack engineer in Zimbabwe", template: "%s | Anesu Ndoro" },
+  title: { default: "Anesu Ndoro | Full-stack software engineer in Zimbabwe", template: "%s | Anesu Ndoro" },
   description: profile.description,
   openGraph: openGraph("/"),
   twitter: { card: "summary_large_image" },
