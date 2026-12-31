@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-export type NowItem = { slug: string; title: string; summary: string; next: string; why: string; learned: string; href: string; pushed: string; image: string; alt: string; note?: string; url?: string; urlLabel?: string };
+export type NowItem = { slug: string; title: string; summary: string; stack: string; next: string; why: string; learned: string; href: string; pushed: string; image: string; alt: string; note?: string; url?: string; urlLabel?: string };
 
 export default function Now({ items }: { items: NowItem[] }) {
   // The outgoing picture stays whole underneath while the new one wipes in over it.
@@ -46,6 +46,7 @@ export default function Now({ items }: { items: NowItem[] }) {
             <p className="now-summary">{p.summary}</p>
             <p className="learned"><b>Why</b> {p.why}</p>
             <p className="learned"><b>What it’s teaching me</b> {p.learned}</p>
+            <p className="tools"><span>Built with</span> {p.stack}</p>
             <p className="now-next">{p.next}</p>
             <p className="now-meta">
               <span>Last code change {p.pushed}</span>

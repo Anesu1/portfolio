@@ -1,6 +1,8 @@
 export type Kind = "Product" | "Shop" | "Travel" | "Publishing" | "Website" | "Experiment";
 
 export type Study = {
+  /** What it is, in the words someone would search for. */
+  headline: string;
   part: string;
   problem: string;
   built: string[];
@@ -38,6 +40,7 @@ export const work: Work[] = [
     image: "/work/luxe-esscents.webp",
     imageAlt: "Luxe Esscents home page: a portrait with a red perfume bottle over the word Esscents",
     study: {
+      headline: "Perfume shop and sales dashboard in Next.js",
       part: "I build and run both halves: the public shop and the staff admin. The shop’s look began as a Webflow template that I rebuilt in Next.js.",
       problem:
         "Customers order on WhatsApp, and every sale was typed into a monthly spreadsheet. That works until you want to know who your regulars are, what is still owed, or which scents sell.",
@@ -65,6 +68,7 @@ export const work: Work[] = [
     imageAlt: "Case management overview listing court dates, filing deadlines and matters by stage",
     imageNote: "The early clickable prototype. Every name and case in it is fictional.",
     study: {
+      headline: "Law firm case management in Next.js",
       part: "My own product. I do the design, the engineering and the deployment.",
       problem:
         "Before a law firm takes a client, it has to check that it isn’t already acting for the other side. Doing that from memory and a shared folder is how firms get into trouble, and the check itself can leak confidential names.",
@@ -92,6 +96,7 @@ export const work: Work[] = [
     imageAlt: "Headteacher dashboard showing enrolment, attendance, fees collected and report cards waiting for approval",
     imageNote: "The demo with generated data. No real child, parent or payment is shown.",
     study: {
+      headline: "School management system in Next.js and TypeScript",
       part: "I designed, built and deployed all of it for an infant school in Zimbabwe. The school supplied its fees, classes, calendar and uniform list. I’m not naming it here because its pupils are young children.",
       problem:
         "One term’s fees can include tuition by level, stationery, groceries, transport by distance, uniforms and boarding. Add attendance, marks and report cards, and the head, bursar, teachers and parents all need the same facts, but none of them should see everything.",
@@ -133,6 +138,7 @@ export const work: Work[] = [
     image: "/work/narrative-network.webp",
     imageAlt: "The Narrative Network front page with a lead story and a list of top stories",
     study: {
+      headline: "News website and editing studio in Next.js",
       part: "I develop the site and the studio. The stories, photographs and editorial decisions belong to the newsroom.",
       problem:
         "A small newsroom publishes daily and has no developer on the desk. Publishing has to be hard to get wrong, and new stories have to reach the site and Google quickly.",
@@ -161,6 +167,7 @@ export const work: Work[] = [
     image: "/work/vf-accommodation.webp",
     imageAlt: "Victoria Falls Accommodation home page over a dark photograph of the Falls",
     study: {
+      headline: "Travel websites and local SEO in Next.js",
       part: "I develop the sites and look after their hosting, enquiry forms and search. Several started from Framer or Webflow templates.",
       problem:
         "Someone planning a trip to the Falls asks narrow questions: what a transfer costs, whether a car can cross into Botswana, where to stay near the park gate. Each site answers one set of questions and sends an enquiry to a person.",
@@ -188,6 +195,7 @@ export const work: Work[] = [
     image: "/work/uncommon-talent.webp",
     imageAlt: "Uncommon Talent home page with the headline Hire Zimbabwe’s uncommon tech talent",
     study: {
+      headline: "Talent marketplace in Next.js and PostgreSQL",
       part: "Team project. I’ve made about 300 of the main branch’s 809 commits, alongside other Uncommon developers.",
       problem:
         "Graduates finish a bootcamp with skills and no network. Employers want to see real people and real projects, and staff need to check every profile before it goes public.",
@@ -212,6 +220,7 @@ export const work: Work[] = [
     summary: "A WhatsApp competition bot that checks each entry photo with a vision model.",
     stack: ["Python", "Flask", "Convex", "WhatsApp Cloud API", "Groq vision"],
     study: {
+      headline: "WhatsApp bot with AI photo checks in Python",
       part: "Private client project. I built the bot, the backend and the admin dashboard. There is no public demo.",
       problem:
         "People entered a consumer giveaway entirely in WhatsApp: their details, a product code and a photo. Some photos would be fake, and a slow first reply loses people in a chat.",
@@ -238,6 +247,7 @@ export const work: Work[] = [
     image: "/work/pozozo.webp",
     imageAlt: "Pozozo Sports home page with a Molten basketball on a dark green panel",
     study: {
+      headline: "Sports ball shop with 3D in Next.js",
       part: "I designed and built the shop.",
       problem:
         "Schools and clubs buy balls in bulk, by quote. An ordinary checkout would have been the wrong shape for how the business sells.",
@@ -264,6 +274,7 @@ export const work: Work[] = [
     image: "/work/studio5.webp",
     imageAlt: "The words Studio 5 in huge letters, each filled with photographs of buildings",
     study: {
+      headline: "Architecture website in Next.js and GSAP",
       part: "My design and build. The practice chose another direction, so this version lives on my own domain.",
       problem: "Architects’ sites tend to be a grid of photographs. I wanted the buildings to be the first thing you read.",
       built: [
@@ -289,6 +300,7 @@ export const work: Work[] = [
     image: "/work/scam-detector.webp",
     imageAlt: "Scam detector page with a single field for pasting a link",
     study: {
+      headline: "Phishing link checker in Next.js and Python",
       part: "My final-year project for my computer science degree at NUST.",
       problem: "Fake payment pages and look-alike domains travel through WhatsApp groups, and most people have no way to check a link before they tap it.",
       built: [
@@ -314,6 +326,7 @@ export const work: Work[] = [
     image: "/work/zimsec-vault.webp",
     imageAlt: "ZIMSEC Study Chamber sign-in card on a black background",
     study: {
+      headline: "Grade 7 revision app in Next.js",
       part: "A personal project, made for one Grade 7 student I know.",
       problem: "Screen time and exam revision compete for the same afternoon. The idea is a rule agreed in advance, so that nobody has to argue it each day.",
       built: [
@@ -340,6 +353,7 @@ export const work: Work[] = [
     image: "/work/website-cloner.webp",
     imageAlt: "Website Cloner form with an address field and output options",
     study: {
+      headline: "Web page to Next.js converter",
       part: "I built the interface and the job handling. The engine that reads pages and writes code is ditto.site’s open-source project, not mine.",
       problem: "Moving a Webflow or Framer page into code by hand is slow, repetitive work.",
       built: [
@@ -365,6 +379,7 @@ export const work: Work[] = [
     image: "/work/uncommon-global.webp",
     imageAlt: "Dark page with the words we are uncommon beside a dotted globe",
     study: {
+      headline: "Scroll storytelling site in Next.js",
       part: "I designed and built the site and produced the moving images.",
       problem: "Uncommon wanted something more ambitious than a brochure, without making people wait for it to load.",
       built: [

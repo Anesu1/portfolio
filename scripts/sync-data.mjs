@@ -1,7 +1,7 @@
 // Refreshes the numbers the site is drawn from.
 //
-//   npm run sync                         GitHub only (needs `gh auth login`)
-//   npm run sync -- C:/path/to/exports   GitHub + every Search Console .xlsx in that folder
+//   npm run sync                         project dates from GitHub (needs `gh auth login`)
+//   npm run sync -- C:/path/to/exports   the same + every Search Console .xlsx in that folder
 //
 // Search Console: Performance > Export > Download Excel. Leave the file names as Google writes them.
 // Overlapping exports are merged by day; the newest export wins.
@@ -17,15 +17,6 @@ const write = (name, data) => {
 };
 
 const LOGIN = "Anesu1";
-const calendar = gh("graphql", "-f",
-  `query={user(login:"${LOGIN}"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}`,
-).data.user.contributionsCollection.contributionCalendar;
-write("contributions.json", {
-  asOf: today,
-  total: calendar.totalContributions,
-  days: calendar.weeks.flatMap((w) => w.contributionDays.map((d) => [d.date, d.contributionCount])),
-});
-
 // Last push per project shown under "Working on now". Only the date is stored.
 const REPOS = {
   "luxe-esscents": ["luxe-esscents", "luxe-esscents-platform"],

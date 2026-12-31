@@ -14,7 +14,7 @@ export default function Story() {
             <div className="story-body">
               <h3>{c.title}</h3>
               {c.text.map((t) => <p key={t}>{t}</p>)}
-              <p className="story-learned"><b>What it taught me</b> {c.learned}</p>
+              <p className="story-learned"><b>What it taught me</b> <span className="lit">{c.learned}</span></p>
               {projects.length > 0 && (
                 <ul className="story-work" data-count={projects.length}>
                   {projects.map((w) => (

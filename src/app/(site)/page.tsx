@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "../../components/contact-form";
-import Falls from "../../components/falls";
+import Contours from "../../components/contours";
+import Crossing from "../../components/crossing";
+import Hero from "../../components/hero";
 import Now from "../../components/now";
+import Reel from "../../components/reel";
 import SearchTable from "../../components/search-table";
 import Trial from "../../components/trial";
 import Story from "../../components/story";
@@ -12,14 +15,14 @@ import { profile } from "../../content/profile";
 import { lessons } from "../../content/story";
 import { hrefFor, nowSlugs, work } from "../../content/work";
 import activity from "../../data/activity.json";
-import { formatDay, formatNumber, getContributions, getSearch, SEARCH_FROM } from "../../lib/data";
+import { formatDay, formatNumber, getSearch, SEARCH_FROM } from "../../lib/data";
 import { openGraph } from "../../lib/meta";
 import { JsonLd, person, personId } from "../../lib/schema";
 import { SITE_ORIGIN } from "../../lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: openGraph("/", "profile") };
 
-const FEATURED = ["pozozo-sports", "uncommon-global", "zimsec-vault"];
+const FEATURED = ["pozozo-sports", "uncommon-global", "studio5-architects", "zimsec-vault", "scam-detector", "website-cloner"];
 
 const NEXT: Record<string, string> = {
   "luxe-esscents": "Now: stock, reports and loyalty credit for the staff dashboard.",
@@ -30,8 +33,14 @@ const NEXT: Record<string, string> = {
   "victoria-falls-travel": "Now: faster pages on phones, and more answers to what guests ask.",
 };
 
-export default async function Home() {
-  const { total, days } = await getContributions();
+// The full titles are too long for one row of the hero.
+const SHORT: Record<string, string> = {
+  "school-system": "School system",
+  invitations: "Invitations",
+  "victoria-falls-travel": "Victoria Falls travel",
+};
+
+export default function Home() {
   const search = getSearch();
   const lead = search.sites.slice(0, 4);
   const rest = search.sites.slice(4);
@@ -41,6 +50,7 @@ export default async function Home() {
       slug,
       title: w.title,
       summary: w.summary,
+      stack: w.stack.slice(0, 4).join(", "),
       next: NEXT[slug],
       ...lessons[slug],
       href: hrefFor(w),
@@ -62,33 +72,29 @@ export default async function Home() {
         ]}
       />
 
-      <section className="hero">
-        <div className="wrap hero-copy">
-          <h1>Anesu Ndoro</h1>
-          <div className="hero-side">
-            <p>
-              Full-stack engineer in Victoria Falls, Zimbabwe. I started by teaching beginners to code. Now I build websites, the systems behind them, and the search work that follows.
-            </p>
-            <p className="actions">
-              <a className="button" href="#contact">Work with me</a>
-              <a className="quiet" href={profile.cv}>Read my CV</a>
-            </p>
-          </div>
-        </div>
-        <Falls days={days} total={total} />
-      </section>
+      <Hero projects={now.map((p) => ({ slug: p.slug, name: SHORT[p.slug] ?? p.title, summary: p.summary, note: p.note, href: p.href, image: p.image, alt: p.alt }))}>
+        <p>
+          Full-stack software engineer in Victoria Falls, Zimbabwe. I build web apps, staff dashboards and online shops with React, Next.js, TypeScript, Node.js and PostgreSQL.
+        </p>
+        <p className="actions">
+          <a className="button" href="#contact"><span className="roll"><span>Work with me</span></span></a>
+          <a className="quiet" href={profile.cv}>Read my CV</a>
+        </p>
+      </Hero>
+
+      <Crossing />
 
       <section className="wrap section" id="story" aria-labelledby="story-title">
         <header className="section-head">
           <h2 id="story-title">How I got here</h2>
-          <p>From a borrowed phone to 180 repositories, 71 of them in 2026.</p>
+          <p>Seven years, told by what each one taught me. 71 of those repositories are from 2026.</p>
         </header>
         <Story />
       </section>
 
       <section className="wrap section now-section" aria-labelledby="now-title">
         <header className="section-head">
-          <h2 id="now-title">What’s on my desk</h2>
+          <h2 id="now-title">What I’m building now</h2>
           <p>Six projects are open: why each one exists, and what it’s teaching me. The dates come from their repositories.</p>
         </header>
         <Now items={now} />
@@ -130,26 +136,31 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="wrap section" aria-labelledby="work-title">
-        <header className="section-head">
+      <section className="reel-section" aria-labelledby="work-title">
+        <Reel>
+        <header className="reel-head">
           <h2 id="work-title">More work</h2>
           <p>
-            Three more I learned from. <Link href="/work">See all {work.length} projects</Link>
+            Six more I learned from. <Link href="/work">See all {work.length} projects</Link>
           </p>
         </header>
-        <div className="features">
+        <ul className="reel-cards">
           {FEATURED.map((slug) => work.find((w) => w.slug === slug)!).map((w) => (
-            <Link key={w.slug} href={hrefFor(w)}>
-              <Image src={w.image!} alt={w.imageAlt!} width={1440} height={900} sizes="(max-width: 900px) 92vw, 60vw" />
+            <li key={w.slug}>
+            <Link href={hrefFor(w)}>
+              <span className="reel-shot"><Image src={w.image!} alt={w.imageAlt!} width={1440} height={900} sizes="(max-width: 900px) 80vw, 60vw" /></span>
               <h3>{w.title}</h3>
               <p>{w.summary}</p>
               <p className="learned"><b>What it taught me</b> {lessons[w.slug].learned}</p>
             </Link>
+            </li>
           ))}
-        </div>
+        </ul>
+        </Reel>
       </section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">
+        <Contours />
         <div className="wrap section contact-grid">
           <div>
             <h2 id="contact-title">Have something to build?</h2>

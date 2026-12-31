@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = studies.find((x) => x.slug === slug);
   if (!found) return {};
   return {
-    title: `${found.title} case study`,
+    title: found.study!.headline.startsWith(found.title) ? found.study!.headline : `${found.study!.headline}: ${found.title}`,
     description: `${found.summary} Built with ${found.stack.slice(0, 3).join(", ")}. A case study by Anesu Ndoro.`,
     alternates: { canonical: `/work/${slug}` },
     openGraph: openGraph(`/work/${slug}`, "article"),
@@ -43,7 +43,10 @@ export default async function StudyPage({ params }: Props) {
       />
       <header className="wrap page-head">
         <p className="back"><Link href="/work">All work</Link></p>
-        <h1>{w.title}</h1>
+        <h1>
+          {w.title}
+          {!s.headline.startsWith(w.title) && <span className="headline"><span className="sr">: </span>{s.headline}</span>}
+        </h1>
         <p>{w.summary}</p>
         {w.url && <a className="button" href={w.url}>{w.linkLabel ?? "Visit the live site"}</a>}
       </header>
