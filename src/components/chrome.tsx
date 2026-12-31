@@ -10,10 +10,10 @@ export function Header() {
         <Logo on="light" wordmark className="logo-full" />
       </Link>
       <nav aria-label="Main">
-        <Link href="/#story">Story</Link>
-        <Link href="/work">Work</Link>
-        <Link href="/invitations">Invitations</Link>
-        <Link href="/hire">Hire me</Link>
+        <Link href="/#story"><span className="roll"><span>Story</span></span></Link>
+        <Link href="/work"><span className="roll"><span>Work</span></span></Link>
+        <Link href="/invitations"><span className="roll"><span>Invitations</span></span></Link>
+        <Link href="/hire"><span className="roll"><span>Hire me</span></span></Link>
       </nav>
     </header>
   );

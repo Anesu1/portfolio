@@ -151,14 +151,17 @@ body:has(.hero) .site-header .logo-symbol { display: block; }
 .index-private { display: grid; place-items: center; background: var(--river); color: var(--spray); }
 .index a:hover .index-title { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.1em; }
 
-/* Three large projects on the home page */
-.features { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 5vw, 72px) clamp(20px, 3vw, 48px); margin-bottom: clamp(48px, 7vw, 96px); }
-.features a { text-decoration: none; }
-.features a:first-child { grid-row: span 2; align-self: center; }
-.features img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; margin-bottom: 18px; }
-.features p { margin-top: 8px; max-width: 48ch; }
-.features a:first-child h3 { font-size: clamp(2.6rem, 5vw, 4.6rem); }
-.features a:hover h3 { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.1em; }
+/* More work: a row to swipe, which the page moves by itself on wide screens (see Motion) */
+.reel-section { padding-block: clamp(72px, 10vw, 144px); overflow-x: clip; }
+.reel-head { padding-inline: var(--gutter); margin-bottom: 40px; }
+.reel-head p { margin-top: 20px; max-width: 30ch; }
+.reel-cards { display: flex; gap: clamp(20px, 4vw, 56px); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); }
+.reel-cards li { flex: none; width: min(80vw, 520px); scroll-snap-align: start; }
+.reel-cards a { display: block; text-decoration: none; padding-block: 6px 20px; }
+.reel-shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 18px; background: var(--line); }
+.reel-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.reel-cards p { margin-top: 8px; max-width: 46ch; }
+.reel-cards a:hover h3 { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.1em; }
 
 .more-sites summary { display: inline-flex; align-items: center; min-height: 48px; margin-bottom: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
 .more-sites[open] summary { margin-bottom: 24px; }
@@ -224,7 +227,7 @@ body:has(.hero) .site-header .logo-symbol { display: block; }
   .now-stage { display: none; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   .hero h1 { font-size: calc((100vw - 2 * var(--gutter)) / 3.93); white-space: nowrap; }
-  .hero h1 span { display: inline; }
+  .hero h1 span { display: inline-block; }
   .hero-stage { margin-inline: calc(-1 * var(--gutter)); }
   .hero-shot { max-height: none; }
   .hero-stage figcaption { flex-direction: column; padding-inline: var(--gutter); }
@@ -239,7 +242,6 @@ body:has(.hero) .site-header .logo-symbol { display: block; }
   .index a { grid-template-columns: 110px 1fr; gap: 6px 16px; align-items: start; }
   .index-image { grid-row: span 3; }
   .index-title, .index-summary, .index-kind { grid-column: 2; }
-  .features { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .site-header .logo-full { display: none; }
@@ -296,7 +298,7 @@ body:has(.hero) .site-header .logo-symbol { display: block; }
 }
 
 /* A picture still loading shows as a block, never as a gap */
-.features img, img.index-image, .study-image img, .now-inline:is(img) { background: var(--line); }
+img.index-image, .study-image img, .now-inline:is(img) { background: var(--line); }
 
 /* The story */
 .story > li { display: grid; grid-template-columns: 5fr 7fr; gap: 12px clamp(24px, 5vw, 80px); padding-block: clamp(48px, 6vw, 88px); border-top: 1px solid var(--line); }
@@ -324,4 +326,94 @@ body:has(.hero) .site-header .logo-symbol { display: block; }
 }
 @media (max-width: 480px) {
   .site-header nav { gap: 14px; }
+}
+
+/* Contour lines behind dark sections */
+.contours { position: absolute; inset: 0; width: 100%; height: 100%; color: rgb(95 159 179 / 0.32); pointer-events: none; }
+.contact { position: relative; }
+.contact-grid { position: relative; }
+
+/* The crossing: still by default, moving in the block below */
+.crossing { position: relative; }
+.crossing-pin { position: relative; overflow: clip; background: var(--rock); color: var(--spray); padding-block: clamp(72px, 10vw, 144px); }
+.crossing p { position: relative; padding-inline: var(--gutter); font: 900 clamp(4rem, 13vw, 13rem)/0.84 var(--display); letter-spacing: -0.02em; }
+.crossing p span { display: block; }
+.crossing p { color: #35778d; }
+.crossing p span:first-child { color: #6ba6b9; }
+.crossing svg { position: relative; width: min(44vw, 260px); margin: 40px var(--gutter) 0; }
+.crossing .ink { fill: none; stroke: #fff; stroke-width: 26; stroke-miterlimit: 8; }
+.crossing .bar { fill: var(--red); }
+
+/* Labels that roll over on hover. The second copy is a shadow, so it's never read twice. */
+.roll { display: inline-block; overflow: clip; overflow-clip-margin: 1px; }
+.roll > span { display: block; text-shadow: 0 1.6em 0 currentColor; }
+
+.hero-lens { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .roll > span { transition: transform 0.45s var(--ease); }
+  :is(a, button):hover > .roll > span { transform: translateY(-1.6em); }
+
+  /* The name rises into place, one word after the other */
+  .hero h1 span { animation: rise 0.9s var(--ease) backwards; }
+  .hero h1 span + span { animation-delay: 0.09s; }
+  @keyframes rise { from { transform: translateY(105%); clip-path: inset(0 -5% 105% -5%); } to { transform: none; clip-path: inset(-10% -5% -10% -5%); } }
+
+  /* The next project, seen through the pointer. hero-lens.tsx sets the positions. */
+  .hero-stage figure[data-peek] { z-index: 2; visibility: visible; transition: none; pointer-events: none; }
+  .hero-stage figure[data-peek] img { opacity: 1; transition: none; }
+  .hero-stage figure[data-peek] .hero-shot {
+    mask-image: radial-gradient(circle var(--r) at var(--x0) var(--y0), #000 98%, transparent), radial-gradient(circle calc(var(--r) * 0.8) at var(--x1) var(--y1), #000 98%, transparent), radial-gradient(circle calc(var(--r) * 0.55) at var(--x2) var(--y2), #000 98%, transparent);
+  }
+  .hero-stage[data-lens] .hero-shot { cursor: pointer; }
+  .hero-lens { position: absolute; left: 0; top: 0; z-index: 3; display: block; padding: 6px 12px; background: var(--red); color: #fff; font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(calc(var(--x1, 0px) - 50%), calc(var(--y1, 0px) - 50%)); transition: opacity 0.2s; }
+  .hero-stage { position: relative; }
+  .hero-stage[data-lens] .hero-lens { opacity: 1; }
+
+  /* Everything from here follows the scroll bar. Browsers without it get the still page above. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Lessons fill with ink as they come up the screen */
+    .lit { color: transparent; background: linear-gradient(90deg, var(--rock) 50%, #8fa3ac 50%) 100% 0 / 200% 100% no-repeat; background-clip: text; -webkit-background-clip: text; animation: ink linear both; animation-timeline: view(); animation-range: cover 12% cover 42%; }
+    .lit::selection { color: #fff; }
+    @keyframes ink { to { background-position: 0 0; } }
+
+    /* Pictures in the story open from the left */
+    .story-work li { view-timeline: --shot; }
+    .story-work img { animation: open linear both; animation-timeline: --shot; animation-range: entry 10% cover 34%; }
+    @keyframes open { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+    .crossing { height: 320svh; view-timeline: --crossing; }
+    .crossing-pin { position: sticky; top: 0; height: 100svh; padding: 0; display: flex; align-items: center; background: none; }
+    .crossing-pin::before { content: ""; position: absolute; inset: 0; background: var(--rock); animation: dusk linear both; animation-timeline: --crossing; animation-range: entry 45% exit 55%; }
+    @keyframes dusk { 0%, 100% { opacity: 0; } 16%, 88% { opacity: 1; } }
+    .crossing .contours { animation: dusk linear both; animation-timeline: --crossing; animation-range: entry 45% exit 55%; }
+    .crossing p { padding: 0; font-size: clamp(6.5rem, min(19vw, 36svh), 24rem); line-height: 0.86; white-space: nowrap; }
+    .crossing p span { width: max-content; animation: pass-left linear both; animation-timeline: --crossing; animation-range: entry 60% exit 40%; }
+    .crossing p span + span { animation-name: pass-right; }
+    @keyframes pass-left { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+    @keyframes pass-right { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+    .crossing svg { position: absolute; inset: 0; margin: auto; width: min(62vw, 62svh); animation: leave linear both; animation-timeline: --crossing; animation-range: contain 88% exit 30%; }
+    @keyframes leave { to { opacity: 0; transform: scale(1.12); } }
+    .crossing .ink { stroke-dasharray: 1 2; animation: draw linear both; animation-timeline: --crossing; animation-range: contain 14% contain 24%; }
+    .crossing .ink + .ink { animation-range: contain 24% contain 62%; }
+    @keyframes draw { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
+    .crossing .bar { transform-box: fill-box; transform-origin: 0 50%; animation: strike linear both; animation-timeline: --crossing; animation-range: contain 64% contain 74%; }
+    @keyframes strike { from { transform: scaleX(0); } }
+
+    @media (min-width: 901px) and (min-height: 600px) {
+      .reel-section { padding-block: 0; }
+      .reel { height: 420svh; view-timeline: --reel; }
+      .reel-pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+      .reel-track { display: flex; align-items: center; width: max-content; height: 100%; padding-inline: var(--gutter) 12vw; animation: travel linear both; animation-timeline: --reel; animation-range: contain; will-change: transform; }
+      @keyframes travel { to { transform: translateX(calc(-100% + 100vw)); } }
+      .reel-head { flex: none; width: 34vw; margin: 0; padding: 0; }
+      .reel-head h2 { font-size: clamp(5rem, 11vw, 11rem); line-height: 0.84; }
+      .reel-cards { display: contents; }
+      .reel-track li { --h: 44svh; flex: none; width: calc(var(--h) * 1.6); margin-left: 7vw; }
+      .reel-track li:nth-child(even) { --h: 32svh; align-self: flex-end; padding-bottom: 6svh; }
+      .reel-track li:nth-child(4n + 3) { --h: 36svh; align-self: flex-start; padding-top: 9svh; }
+      .reel-shot img { height: 100%; width: 108%; max-width: none; animation: drift linear both; animation-timeline: --reel; animation-range: cover; }
+      @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-7.4%); } }
+    }
+  }
 }

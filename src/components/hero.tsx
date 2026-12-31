@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import HeroLens from "./hero-lens";
 
 export type HeroProject = { slug: string; name: string; summary: string; note?: string; href: string; image: string; alt: string };
 
@@ -10,7 +11,7 @@ export default function Hero({ projects, children }: { projects: HeroProject[]; 
     <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1>Anesu <span>Ndoro</span></h1>
+          <h1><span>Anesu</span> <span>Ndoro</span></h1>
           {children}
         </div>
         <div className="hero-stage">
@@ -25,6 +26,7 @@ export default function Hero({ projects, children }: { projects: HeroProject[]; 
               </figcaption>
             </figure>
           ))}
+          <HeroLens />
         </div>
         <fieldset className="hero-picks">
           <legend>Choose a project to show</legend>
