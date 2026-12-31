@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "../../components/contact-form";
-import Falls from "../../components/falls";
+import Hero from "../../components/hero";
 import Now from "../../components/now";
 import SearchTable from "../../components/search-table";
 import Trial from "../../components/trial";
@@ -12,7 +12,7 @@ import { profile } from "../../content/profile";
 import { lessons } from "../../content/story";
 import { hrefFor, nowSlugs, work } from "../../content/work";
 import activity from "../../data/activity.json";
-import { formatDay, formatNumber, getContributions, getSearch, SEARCH_FROM } from "../../lib/data";
+import { formatDay, formatNumber, getSearch, SEARCH_FROM } from "../../lib/data";
 import { openGraph } from "../../lib/meta";
 import { JsonLd, person, personId } from "../../lib/schema";
 import { SITE_ORIGIN } from "../../lib/site";
@@ -30,8 +30,14 @@ const NEXT: Record<string, string> = {
   "victoria-falls-travel": "Now: faster pages on phones, and more answers to what guests ask.",
 };
 
-export default async function Home() {
-  const { total, days } = await getContributions();
+// The full titles are too long for one row of the hero.
+const SHORT: Record<string, string> = {
+  "school-system": "School system",
+  invitations: "Invitations",
+  "victoria-falls-travel": "Victoria Falls travel",
+};
+
+export default function Home() {
   const search = getSearch();
   const lead = search.sites.slice(0, 4);
   const rest = search.sites.slice(4);
@@ -63,21 +69,15 @@ export default async function Home() {
         ]}
       />
 
-      <section className="hero">
-        <div className="wrap hero-copy">
-          <h1>Anesu Ndoro</h1>
-          <div className="hero-side">
-            <p>
-              Full-stack software engineer in Victoria Falls, Zimbabwe. I build web apps, staff dashboards and online shops with React, Next.js, TypeScript, Node.js and PostgreSQL.
-            </p>
-            <p className="actions">
-              <a className="button" href="#contact">Work with me</a>
-              <a className="quiet" href={profile.cv}>Read my CV</a>
-            </p>
-          </div>
-        </div>
-        <Falls days={days} total={total} />
-      </section>
+      <Hero projects={now.map((p) => ({ slug: p.slug, name: SHORT[p.slug] ?? p.title, summary: p.summary, note: p.note, href: p.href, image: p.image, alt: p.alt }))}>
+        <p>
+          Full-stack software engineer in Victoria Falls, Zimbabwe. I build web apps, staff dashboards and online shops with React, Next.js, TypeScript, Node.js and PostgreSQL.
+        </p>
+        <p className="actions">
+          <a className="button" href="#contact">Work with me</a>
+          <a className="quiet" href={profile.cv}>Read my CV</a>
+        </p>
+      </Hero>
 
       <section className="wrap section" id="story" aria-labelledby="story-title">
         <header className="section-head">

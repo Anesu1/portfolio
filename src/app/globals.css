@@ -26,7 +26,7 @@ p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: text-decoration-thickness 0.15s; }
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid var(--river); outline-offset: 3px; border-radius: 2px; }
-.hero :focus-visible, .contact :focus-visible, .site-header :focus-visible, .site-footer :focus-visible { outline-color: #fff; }
+.contact :focus-visible, .site-footer :focus-visible { outline-color: #fff; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 0.92; letter-spacing: -0.012em; text-wrap: balance; }
 h2 { font-size: clamp(2.9rem, 5.4vw, 5rem); }
@@ -48,16 +48,17 @@ h3 { font-size: clamp(2.1rem, 3.2vw, 3rem); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
 
 /* Header and footer */
-.site-header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 20px var(--gutter); max-width: 1440px; margin-inline: auto; color: var(--spray); }
+.site-header { display: flex; justify-content: space-between; align-items: center; padding: 20px var(--gutter); max-width: 1440px; margin-inline: auto; color: var(--river); }
 .site-header nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
 .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; }
 .site-header nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .brand { display: block; }
 .logo-symbol { width: 48px; height: 48px; }
 .logo-full { width: 186px; height: auto; }
-.on-light, .logo-full { display: none; }
-body:not(:has(.hero)) .on-dark { display: none; }
-body:not(:has(.hero)) .logo-full { display: block; }
+.site-header .logo-symbol { display: none; }
+/* The home page already says the name in full. */
+body:has(.hero) .site-header .logo-full { display: none; }
+body:has(.hero) .site-header .logo-symbol { display: block; }
 .site-footer { background: var(--rock); color: var(--spray); padding: 40px var(--gutter); display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .site-footer li a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -65,29 +66,32 @@ body:not(:has(.hero)) .logo-full { display: block; }
 .footer-place { color: #b6c7ce; }
 
 /* Hero */
-.hero { background: var(--rock); color: var(--spray); }
-.hero-copy { padding-top: clamp(96px, 12vh, 124px); padding-bottom: clamp(20px, 3vh, 36px); }
-.hero h1 { font-size: min(calc((100vw - 2 * var(--gutter)) / 3.93), 20.9rem, 46vh); font-weight: 900; line-height: 0.78; letter-spacing: -0.02em; margin-left: -0.025em; white-space: nowrap; }
-.hero-side { display: flex; justify-content: space-between; align-items: center; gap: 22px 64px; margin-top: clamp(24px, 4vh, 44px); font-size: 1.3rem; line-height: 1.42; }
-.hero-side > p:first-child { max-width: 38em; }
-.hero-side .actions { flex: none; }
-
-.falls-caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1440px; margin-inline: auto; padding: 0 var(--gutter) 6px; min-height: 48px; }
-.falls-readout { font-variant-numeric: tabular-nums; }
-.falls-pause[hidden] { display: block; visibility: hidden; }
-.falls-pause { flex: none; min-height: 44px; padding: 0 2px; background: none; border: 0; color: inherit; font: 600 1rem/1 var(--body); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
-.falls-water { position: relative; height: clamp(320px, 50vh, 560px); overflow: hidden; touch-action: pan-y; cursor: crosshair; background: linear-gradient(var(--river), var(--river-light) 58%, #93b6c1 82%, var(--mist)); }
-.falls-water:focus-visible { outline-offset: -4px; }
-.falls-columns, .falls-water canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.falls-weeks { display: none; }
-.falls-edge { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--rock); pointer-events: none; }
-.falls-marker { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--red); pointer-events: none; }
-.falls-mist { position: absolute; inset: auto -5% 0; height: 46%; pointer-events: none; background:
-  radial-gradient(50% 70% at 78% 100%, var(--mist) 20%, transparent 72%),
-  radial-gradient(38% 52% at 34% 104%, var(--mist) 20%, transparent 72%),
-  linear-gradient(transparent, var(--mist) 88%); }
-.falls-months { position: absolute; inset: auto 0 14px; height: 1.5em; color: var(--rock); font-size: 1rem; font-weight: 600; }
-.falls-months span { position: absolute; padding-left: 6px; border-left: 2px solid var(--rock); line-height: 1; }
+.hero { --bleed: max(var(--gutter), (100vw - 1440px) / 2 + var(--gutter)); overflow-x: clip; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); column-gap: clamp(28px, 3.6vw, 52px); padding-block: 12px 20px; }
+.hero h1 { font-size: min(16vw, 14.4rem, 32vh); font-weight: 900; line-height: 0.8; letter-spacing: -0.02em; margin-left: -0.025em; }
+.hero h1 span { display: block; }
+.hero-copy > p { margin-top: clamp(20px, 3.4vh, 34px); font-size: 1.25rem; line-height: 1.42; max-width: 34em; }
+.hero-stage { display: grid; margin-right: calc(-1 * var(--bleed)); }
+.hero-stage figure { grid-area: 1 / 1; visibility: hidden; transition: visibility 0s 0.35s; }
+.hero-shot { width: 100%; aspect-ratio: 16 / 10; max-height: max(300px, calc(100vh - 292px)); background: var(--line); }
+.hero-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 0s 0.35s; }
+.hero-stage figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 32px; padding: 12px var(--bleed) 0 0; visibility: hidden; }
+.hero-stage figcaption a { flex: none; font-weight: 600; }
+/* The chosen picture fades in over the old one, which stays whole until it's covered. */
+.hero:has(label:nth-of-type(1) :checked) figure:nth-child(1), .hero:has(label:nth-of-type(2) :checked) figure:nth-child(2),
+.hero:has(label:nth-of-type(3) :checked) figure:nth-child(3), .hero:has(label:nth-of-type(4) :checked) figure:nth-child(4),
+.hero:has(label:nth-of-type(5) :checked) figure:nth-child(5), .hero:has(label:nth-of-type(6) :checked) figure:nth-child(6) {
+  z-index: 1; visibility: visible; transition-delay: 0s;
+  & img { opacity: 1; transition: opacity 0.35s; }
+  & figcaption { visibility: visible; }
+}
+.hero-picks { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 0 24px; min-width: 0; margin: 20px 0 0; padding: 0; border: 0; border-top: 1px solid var(--line); }
+.hero-picks legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero-picks label { position: relative; display: flex; align-items: center; min-height: 52px; margin-top: -1px; border-top: 4px solid transparent; font-weight: 600; cursor: pointer; }
+.hero-picks label:hover { border-color: var(--river-light); }
+.hero-picks label:has(:checked) { border-color: var(--red); }
+.hero-picks label:has(:focus-visible) { outline: 3px solid var(--river); outline-offset: 2px; border-radius: 2px; }
+.hero-picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
 /* Now */
 .now { display: grid; grid-template-columns: 5fr 8fr; gap: clamp(32px, 5vw, 88px); }
@@ -174,8 +178,6 @@ body:not(:has(.hero)) .logo-full { display: block; }
 .form-status { min-height: 1.6em; }
 
 /* Inner pages */
-body:not(:has(.hero)) .site-header { position: relative; color: var(--river); }
-body:not(:has(.hero)) .site-header :focus-visible { outline-color: var(--river); }
 .page { padding-bottom: 0; }
 .page-head { padding-block: clamp(56px, 9vw, 120px) clamp(36px, 5vw, 64px); display: grid; gap: 24px; justify-items: start; }
 .page.wrap { padding-bottom: clamp(72px, 10vw, 144px); }
@@ -215,14 +217,22 @@ body:not(:has(.hero)) .site-header :focus-visible { outline-color: var(--river);
 .experience p { margin-top: 6px; max-width: 60ch; }
 .experience h3 + p { font-weight: 600; }
 
-@media (max-width: 1080px) {
-  .hero-side { flex-direction: column; align-items: flex-start; }
-}
 @media (max-width: 900px) {
   .section-head, .contact-grid, .study-body, .facts, .jobs li, .experience li { grid-template-columns: 1fr; }
   .section-head { align-items: start; }
   .now { display: block; }
   .now-stage { display: none; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .hero h1 { font-size: calc((100vw - 2 * var(--gutter)) / 3.93); white-space: nowrap; }
+  .hero h1 span { display: inline; }
+  .hero-stage { margin-inline: calc(-1 * var(--gutter)); }
+  .hero-shot { max-height: none; }
+  .hero-stage figcaption { flex-direction: column; padding-inline: var(--gutter); }
+  /* One row that scrolls sideways, above the picture so both fit on the screen. */
+  .hero-picks { order: 1; justify-content: flex-start; margin: 0 calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .hero-picks label { flex: none; margin-top: 0; }
+  .hero-picks label:has(:focus-visible) { outline-offset: -3px; }
+  .hero-stage { order: 2; margin-top: -28px; }
   .now-list { display: grid; gap: 64px; }
   .now-list li { min-height: 0; padding: 0; }
   .now-list .now-inline { display: block; width: 100%; margin-bottom: 8px; }
@@ -232,14 +242,8 @@ body:not(:has(.hero)) .site-header :focus-visible { outline-color: var(--river);
   .features { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  body:not(:has(.hero)) .logo-full { display: none; }
-  body:not(:has(.hero)) .on-light { display: block; }
-  .falls-days { display: none; }
-  .falls-weeks { display: block; }
-  .falls-water { height: 46vh; min-height: 300px; }
-  .falls-caption { align-items: flex-start; }
-  .falls-readout { min-height: 3.1em; }
-  .falls-months span:nth-child(even) { display: none; }
+  .site-header .logo-full { display: none; }
+  .site-header .logo-symbol { display: block; }
   .search-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .search-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 18px 0; }
   .search-table tbody th, .cell-chart { grid-column: 1 / -1; width: auto; padding: 0; }

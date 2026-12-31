@@ -1,37 +1,6 @@
-import contributionsSnapshot from "../data/contributions.json";
 import searchSnapshot from "../data/search.json";
 
-export type Day = [date: string, count: number];
 export type SearchDay = [date: string, clicks: number, impressions: number];
-
-const LOGIN = "Anesu1";
-
-/** Read from GitHub at build time when GITHUB_TOKEN is set, otherwise the committed snapshot. */
-export async function getContributions(): Promise<{ total: number; days: Day[] }> {
-  const snapshot = { total: contributionsSnapshot.total, days: contributionsSnapshot.days as Day[] };
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) return snapshot;
-  try {
-    const res = await fetch("https://api.github.com/graphql", {
-      method: "POST",
-      headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-      body: JSON.stringify({
-        query: `{user(login:"${LOGIN}"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}`,
-      }),
-      cache: "force-cache",
-      signal: AbortSignal.timeout(8000),
-    });
-    const calendar = (await res.json()).data.user.contributionsCollection.contributionCalendar;
-    const days: Day[] = calendar.weeks.flatMap((w: { contributionDays: { date: string; contributionCount: number }[] }) =>
-      w.contributionDays.map((d) => [d.date, d.contributionCount] as Day),
-    );
-    // A token without access to private counts would shrink the falls. Keep whichever is fuller.
-    return calendar.totalContributions >= snapshot.total * 0.6 ? { total: calendar.totalContributions, days } : snapshot;
-  } catch (error) {
-    console.error("GitHub contributions unavailable, using snapshot", error);
-    return snapshot;
-  }
-}
 
 const SITE_NAMES: Record<string, string> = {
   "victoriafallsaccommodation.co.zw": "Victoria Falls Accommodation",

@@ -6,8 +6,7 @@ export function Header() {
   return (
     <header className="site-header">
       <Link href="/" className="brand" aria-label="Anesu Ndoro, home">
-        <Logo on="dark" className="logo-symbol on-dark" />
-        <Logo on="light" className="logo-symbol on-light" />
+        <Logo on="light" className="logo-symbol" />
         <Logo on="light" wordmark className="logo-full" />
       </Link>
       <nav aria-label="Main">
