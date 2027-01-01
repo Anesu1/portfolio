@@ -37,10 +37,10 @@ export const chapters: Chapter[] = [
     slugs: ["tigzozo-media"],
   },
   {
-    when: "2024",
+    when: "2023",
     title: "From the classroom to the codebase",
     text: [
-      "I went back to Harare for my industrial attachment, and software became the whole job. That June I joined work on Uncommon Talent, where employers meet the people our bootcamps train. I’d taught in those classrooms, so I knew who the profiles belonged to.",
+      "I went back to Harare for my industrial attachment, and software became the whole job. In June 2024 I joined work on Uncommon Talent, where employers meet the people our bootcamps train. I’d taught in those classrooms, so I knew who the profiles belonged to.",
       "The code had been started by other people, and it had to keep working while we changed it.",
     ],
     learned: "Read before you write. Then agree on what “working” means, and let a test prove it.",
@@ -50,7 +50,7 @@ export const chapters: Chapter[] = [
     when: "2026",
     title: "The last months of a degree",
     text: [
-      "I’d gone back to university for my final year and kept working through it. My final project took on links that lie. Around it I built a giveaway bot that checks photos, a revision app for one Grade 7 student, and an architecture site the client turned down. I kept that one anyway.",
+      "I’d gone back to university for my final year and kept working through it. My final project took on links that lie. Around it I built a prototype giveaway bot that checks photos, a revision app for one Grade 7 student, and an architecture site the client turned down. I kept that one anyway.",
       "In June I finished with an upper second, moved to Victoria Falls and became regional hub lead for five Uncommon branches.",
     ],
     learned: "Liking my own work isn’t the brief. And a slow first reply feels like nobody’s there.",
@@ -98,7 +98,7 @@ export const lessons: Record<string, { why: string; learned: string }> = {
     learned: "How to work in code I didn’t start: read first, agree what works, then change it.",
   },
   raha: {
-    why: "A client wanted people to enter a giveaway without leaving WhatsApp.",
+    why: "I wanted to see whether people could enter a giveaway without leaving WhatsApp.",
     learned: "The first reply is part of the design. In a chat, a slow server looks like nobody’s there.",
   },
   "pozozo-sports": {

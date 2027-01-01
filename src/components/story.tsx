@@ -20,7 +20,7 @@ export default function Story() {
                   {projects.map((w) => (
                     <li key={w.slug}>
                       <Link href={hrefFor(w)}>
-                        {!w.image && <span className="story-private">Private client work</span>}
+                        {!w.image && <span className="story-private">Prototype</span>}
                         {w.image && <Image src={w.image} alt="" width={1440} height={900} sizes="(max-width: 700px) 92vw, 340px" />}
                         <span>{w.title}</span>
                       </Link>

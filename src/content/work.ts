@@ -215,15 +215,15 @@ export const work: Work[] = [
   {
     slug: "raha",
     title: "RAHA giveaway bot",
-    kind: "Product",
+    kind: "Experiment",
     year: "2026",
-    summary: "A WhatsApp competition bot that checks each entry photo with a vision model.",
+    summary: "A prototype WhatsApp competition bot that checks each entry photo with a vision model.",
     stack: ["Python", "Flask", "Convex", "WhatsApp Cloud API", "Groq vision"],
     study: {
-      headline: "WhatsApp bot with AI photo checks in Python",
-      part: "Private client project. I built the bot, the backend and the admin dashboard. There is no public demo.",
+      headline: "WhatsApp bot prototype with AI photo checks in Python",
+      part: "My own project. I built the bot, the backend and the admin dashboard. There is no public demo.",
       problem:
-        "People entered a consumer giveaway entirely in WhatsApp: their details, a product code and a photo. Some photos would be fake, and a slow first reply loses people in a chat.",
+        "A giveaway run entirely in WhatsApp has to collect each person’s details, a product code and a photo. Some photos would be fake, and a slow first reply loses people in a chat.",
       built: [
         "The full conversation: collecting details, checking the product code and receiving the photo.",
         "Photo screening with Llama 4 Scout on Groq, to flag generated or invalid images.",
@@ -231,9 +231,9 @@ export const work: Work[] = [
       ],
       decision: {
         title: "From 43 seconds to under 2",
-        text: "After a quiet spell, the first reply took about 43 seconds while the server woke up and opened its connections. I cached sessions in Convex and shared one connection pool between requests. The same first reply then took under two seconds.",
+        text: "These times are from my own tests, not from real entrants. After a quiet spell, the first reply took about 43 seconds while the server woke up and opened its connections. I cached sessions in Convex and shared one connection pool between requests. The same first reply then took under two seconds.",
       },
-      state: "Delivered.",
+      state: "A prototype. I tested it locally and it was never deployed.",
     },
   },
   {

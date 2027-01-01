@@ -18,7 +18,7 @@ const jobs = [
   { need: "Spreadsheets turned into a proper system", proof: "The Luxe Esscents staff dashboard", href: "/work/luxe-esscents" },
   { need: "Roles, records and money handled carefully", proof: "The school management system", href: "/work/school-system" },
   { need: "An existing codebase picked up and improved with a team", proof: "Uncommon Talent, about 300 commits", href: "/work/uncommon-talent" },
-  { need: "An AI feature that does a real job", proof: "Photo screening in the RAHA WhatsApp bot", href: "/work/raha" },
+  { need: "An AI feature that does a real job", proof: "CV reading and photo checks on Uncommon Talent", href: "/work/uncommon-talent" },
   { need: "A site that people can find on Google", proof: "The Victoria Falls travel sites", href: "/work/victoria-falls-travel" },
 ];
 
@@ -41,7 +41,7 @@ export default function HirePage() {
         <h2 id="jobs-title">What you might need, and where I’ve done it</h2>
         <ul className="jobs">
           {jobs.map((j) => (
-            <li key={j.href}>
+            <li key={j.need}>
               <span>{j.need}</span>
               <Link href={j.href}>{j.proof}</Link>
             </li>

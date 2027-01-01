@@ -23,7 +23,7 @@ export const experience = [
     text: "I look after operations across five branches, and keep working on Uncommon Talent and the website.",
   },
   {
-    when: "2024 to June 2026",
+    when: "2023 to June 2026",
     title: "Software developer",
     org: "Uncommon.org, Harare",
     text: "Started with my industrial attachment. Uncommon Talent, the marketplace where employers find our graduates, plus the organisation’s website and internal tools.",
@@ -35,10 +35,10 @@ export const experience = [
     text: "Shops, booking and enquiry sites, a newsroom, a school system and admin tools, from first call to deployment and search.",
   },
   {
-    when: "June 2021 to 2024",
+    when: "June 2021 to 2022",
     title: "Senior instructor",
     org: "Uncommon.org, Bulawayo",
-    text: "Taught programming to successive groups of students, alongside my degree from 2022.",
+    text: "Taught programming to successive groups of students.",
   },
   {
     when: "2020 to June 2021",
